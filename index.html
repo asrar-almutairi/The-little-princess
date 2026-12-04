@@ -217,6 +217,16 @@ h1{margin:0 0 16px;font-size:clamp(2.05rem,7vw,2.8rem);line-height:1.35}
 .answer .correct{color:#286a4b!important}
 .answer .incorrect{color:#9a4b37!important}
 .message{background:#f5eadb!important;color:#46566a!important;border:1px solid #ead8c4!important}
+
+/* Mobile layout: one full-width station per row to avoid empty columns when a station expands. */
+@media (max-width: 699px) {
+  .station-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    max-width: 560px;
+    gap: 14px;
+  }
+  .station > summary { min-height: 0; }
+}
 </style>
 </head>
 <body>
