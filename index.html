@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#263d5b">
+<title>رحلة الأميرة الصغيرة | صحراء نجد</title>
+<style>
+:root{--night:#263d5b;--night2:#344d6a;--sky:#7189a2;--sand:#e8bd91;--sand2:#dca779;--gold:#e9c77f;--cream:#fff5e8;--ink:#34445a;--muted:#718096;--line:#ead8c4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+.hero{min-height:92svh;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px 145px;text-align:center;color:#fff8ed;background:linear-gradient(180deg,#536d88 0%,#7e91a5 38%,#d6a985 76%,#e7b98e 100%)}
+.stars{position:absolute;inset:0;pointer-events:none}.star{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff3ce;box-shadow:0 0 10px #fff0c2}
+.moon{position:absolute;top:9%;left:50%;transform:translateX(-50%);width:96px;height:96px;border-radius:50%;background:#f7e4b9;box-shadow:0 0 35px #f9e5bd88,0 0 90px #f9e5bd44}.moon:after{content:"";position:absolute;inset:-7px;border:1px solid #f9e8c488;border-radius:50%}
+.hero-content{position:relative;z-index:2;max-width:720px;margin-top:115px}.eyebrow{font-size:.9rem;color:#fff0d2;margin:0 0 14px}
+h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.35;margin:0;color:#fff8eb;text-shadow:0 3px 18px #263d5b55}
+.subtitle{font-size:clamp(1rem,3.4vw,1.2rem);line-height:2;color:#fff5e8;margin:14px auto 28px;max-width:560px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.btn{border:0;border-radius:999px;padding:14px 25px;text-decoration:none;cursor:pointer;font-weight:bold;display:inline-block}
+.primary{background:var(--gold);color:#39465a;box-shadow:0 8px 22px #263d5b33}.secondary{border:1px solid #fff1d6aa;color:#fff8ed;background:#ffffff16}
+.dunes{position:absolute;bottom:-1px;left:0;width:100%;height:32%;pointer-events:none}.dune-back{fill:#e6b58b}.dune-light{fill:#efc7a1}.dune-front{fill:#dca779}
+.intro{padding:64px 18px 76px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#fffaf2 0%,var(--cream) 72%)}.intro h2{font-size:1.75rem;color:var(--night);margin:0 0 12px;text-shadow:0 2px 0 #fff}.intro>p{max-width:680px;margin:0 auto 28px;color:#66758a;line-height:2}
+.station-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:right}
+.station{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px;box-shadow:0 5px 18px #70583b0b;cursor:pointer;text-align:right;color:var(--ink);min-height:116px}
+
+.station{display:block;min-height:0;padding:0;overflow:hidden;cursor:pointer;background:linear-gradient(145deg,#fffefa 0%,#fff8ed 100%);border:1px solid #ead4bb;border-radius:24px;box-shadow:0 9px 24px #72583d12;position:relative;transition:transform .2s,box-shadow .2s}
+.station .num{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#f6e7c9,#f2d9a9);color:#755d3b;font-weight:bold;margin-left:9px;box-shadow:0 3px 8px #a17c4a16}.station>summary{list-style:none;padding:22px 18px 20px;cursor:pointer;position:relative;min-height:176px;background:radial-gradient(circle at 90% 12%,#f8e9d1 0 27px,transparent 28px),linear-gradient(135deg,#fffefa,#fff8ed)}
+.station>summary::-webkit-details-marker,.answer>summary::-webkit-details-marker{display:none}.station:hover{transform:translateY(-3px);box-shadow:0 14px 28px #72583d1c}
+.station>summary:before{content:"✦";position:absolute;left:18px;top:18px;color:#d4ad6b;font-size:1.25rem;opacity:.85}.station>summary:after{content:"اكتشف الحكاية  ＋";display:block;color:#a47a4e;font-size:.82rem;font-weight:bold;margin-top:17px;letter-spacing:.01em}
+.station[open]>summary:after{content:"إخفاء التفاصيل  −"}
+.station-content{padding:8px 18px 20px;border-top:1px solid #f0dfcc;background:linear-gradient(180deg,#fffaf2,#fff)}
+.station-content h3{font-size:.98rem;color:#8a633c;margin:17px 0 8px}
+.station-content p{line-height:1.9;margin:0 0 10px}
+.answers{display:grid;gap:8px;margin:12px 0}
+.answer{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.answer summary{padding:12px;cursor:pointer;list-style:none}
+.answer summary:before{content:"○";margin-left:8px;color:#9a784f}
+.answer[open] summary:before{content:"●"}
+.answer p{padding:0 12px 12px}
+.correct{color:#286a4b;font-weight:bold}.incorrect{color:#9a4b37}
+.station:focus,.station:hover{outline:2px solid #e9c77f;transform:translateY(-2px)}.station .num{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;background:#f8e9cf;color:#755d3b;font-weight:bold;margin-left:7px}
+.station b{color:var(--night);font-size:1rem}.station small{display:block;color:var(--muted);line-height:1.7;margin:8px 0 0}
+footer{background:var(--night);color:#e9d8c3;text-align:center;padding:20px;font-size:.82rem}
+dialog{border:0;border-radius:22px;padding:0;width:min(92vw,620px);max-height:88svh;overflow:auto;color:var(--ink);box-shadow:0 22px 70px #17263c66}
+dialog::backdrop{background:#18263cbb}.modal-head{padding:23px 22px 17px;background:linear-gradient(135deg,#536d88,#d6a985);color:#fff8ed}.modal-head h2{margin:0;font-size:1.45rem}.modal-head p{margin:8px 0 0;line-height:1.7}
+.modal-body{padding:20px 22px 24px}.section-label{font-weight:bold;color:#8a633c;margin:18px 0 7px}.modal-body p{line-height:1.9;margin:0 0 12px}.fact{background:#fff8ec;border-right:4px solid var(--gold);padding:12px 14px;border-radius:10px}
+.options{display:grid;gap:9px;margin:12px 0}.option{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;text-align:right;color:var(--ink);cursor:pointer}.option:disabled{cursor:default}.feedback{font-weight:bold;line-height:1.8;min-height:28px}.message{background:#f2e9df;border-radius:14px;padding:14px;line-height:1.9}.close{margin-top:16px;border:0;border-radius:999px;background:var(--night);color:white;padding:12px 20px;cursor:pointer}
+@media(min-width:700px){.station-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.hero{min-height:92svh;padding-bottom:125px}.hero-content{margin-top:100px}.moon{width:82px;height:82px}.station-grid{gap:10px}.station{padding:0;min-height:0;border-radius:21px}.station>summary{padding:20px 15px;min-height:180px}.station b{font-size:.92rem}.station small{font-size:.78rem}}
+
+/* Deep links: opening a QR link to #station-N reveals that station immediately. */
+.station:target{border-color:#d8b77e;box-shadow:0 12px 30px #72583d20}
+.station:target>.station-content{display:block}
+.station:target>summary:after{content:"إخفاء التفاصيل  −"}
+
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+ <div class="stars" aria-hidden="true">
+  <i class="star" style="top:8%;right:13%"></i><i class="star" style="top:19%;right:27%"></i><i class="star" style="top:14%;left:16%"></i><i class="star" style="top:29%;left:28%"></i><i class="star" style="top:36%;right:9%"></i><i class="star" style="top:43%;left:12%"></i><i class="star" style="top:24%;left:43%"></i><i class="star" style="top:7%;left:37%"></i><i class="star" style="top:33%;right:39%"></i>
+ </div>
+ <div class="moon" aria-hidden="true"></div>
+ <div class="hero-content">
+  <p class="eyebrow">حكاية تحت سماء نجد</p>
+  <h1>رحلة الأميرة الصغيرة</h1>
+  <p class="subtitle">اكتشف حكايات الصحراء، وتأمل النجوم، وتعرّف على أسرار المكان ومعاني الصداقة برفقة حكاية الأميرة الصغيرة والثعلب الصحراوي.</p>
+  <div class="actions"><a class="btn primary" href="#stations">ابدأ الرحلة</a><a class="btn secondary" href="#about">عن التجربة</a></div>
+ </div>
+ <svg class="dunes" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true"><path class="dune-back" d="M0 175 C180 105 300 115 470 175 S760 255 930 165 S1240 65 1440 155 L1440 360 L0 360Z"/><path class="dune-light" d="M0 245 C210 150 390 175 560 225 S850 300 1030 215 S1270 155 1440 205 L1440 360 L0 360Z"/><path class="dune-front" d="M0 285 C190 225 350 230 520 275 S820 335 1000 270 S1280 220 1440 270 L1440 360 L0 360Z"/></svg>
+</section>
+<section class="intro" id="about">
+ <h2>كل محطة تخبئ حكاية</h2>
+ <p>عشر محطات مستوحاة من حوار المسرحية. افتح أي محطة لتقرأ مقدمتها، وتكتشف المعلومة، وتجيب عن سؤال، ثم تأخذ معك رسالة من الرحلة.</p>
+ <div class="station-grid">
+<details class="station" id="station-1">
+ <summary><span class="num">1</span><b>النجوم ودليل المسافرين</b><small>رفعت الأميرة عينيها إلى السماء، فسألها الثعلب عن معنى النجوم في صحراء نجد.</small></summary>
+ <div class="station-content">
+  <h3>اكتشف المعلومة</h3><p class="fact">يذكر الحوار أن الناس استدلوا بالنجوم على الطريق؛ فنجم سهيل يبشر بتغير الفصول، والثريا تساعد على معرفة الاتجاهات.</p>
+  <h3>اختبر معلوماتك</h3><p>بحسب الحوار، كيف استفاد المسافرون من النجوم؟</p><div class="answers"><details class="answer"><summary>لمعرفة الطريق والاتجاهات، مع ارتباط سهيل بتغير الفصول</summary><p class="correct">✓ صحيح! الحوار يربط النجوم بالاستدلال، ويذكر دورًا خاصًا لسهيل والثريا.</p></details><details class="answer"><summary>لمعرفة مواقع الآبار فقط دون الاستدلال على الطريق</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details><details class="answer"><summary>لتحديد وقت شروق الشمس دون معرفة الاتجاهات</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details></div>
+  <h3>رسالة من الرحلة</h3><p class="message">من الثعلب الصحراوي: قد تكون النجوم بعيدة، لكنها تساعد من يعرف كيف يهتدي بها.</p>
+ </div>
+</details>
+<details class="station" id="station-2">
+ <summary><span class="num">2</span><b>السوافي وتغيّر الرمال</b><small>تأملت الأميرة الكثبان ولاحظت أن ملامح الصحراء تبدو مختلفة.</small></summary>
+ <div class="station-content">
+  <h3>اكتشف المعلومة</h3><p class="fact">يسمي الحوار الرياح التي تحرك الرمال «السوافي»، ويذكر أنها تغيّر ملامح الأرض كل يوم.</p>
+  <h3>اختبر معلوماتك</h3><p>كيف تؤثر السوافي في الصحراء كما وصفها الحوار؟</p><div class="answers"><details class="answer"><summary>تحرك الرمال فتتغير ملامح الكثبان</summary><p class="correct">✓ أحسنت! السوافي رياح تحرك الرمال وتغيّر ملامح الأرض.</p></details><details class="answer"><summary>تكوّن الآبار وتغيّر مصادر الماء</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details><details class="answer"><summary>تغيّر مواقع النجوم في السماء</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details></div>
+  <h3>رسالة من الرحلة</h3><p class="message">من الأميرة الصغيرة: قد تتغير ملامح المكان، لكن ذلك لا يعني أن روحه تتغير.</p>
+ </div>
+</details>
+<details class="station" id="station-3">
+ <summary><span class="num">3</span><b>الوردة ومعنى التأنيس</b><small>تذكرت الأميرة وردتها، وسألت الثعلب: ما الذي يجعل وردة واحدة مميزة؟</small></summary>
+ <div class="station-content">
+  <h3>اكتشف المعلومة</h3><p class="fact">يربط الحوار تميّز الوردة بالوقت والعناية؛ سقتها الأميرة واهتمت بها وحمتها من الرياح واستمعت إليها. ويسمي الثعلب الروابط التي تنشأ مع الوقت «التأنيس».</p>
+  <h3>اختبر معلوماتك</h3><p>ما الذي جعل وردة الأميرة مختلفة عن بقية الورود؟</p><div class="answers"><details class="answer"><summary>أنها كانت الأجمل شكلًا بين الورود</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details><details class="answer"><summary>أن الأميرة منحتها وقتًا واهتمامًا ونشأت بينهما رابطة</summary><p class="correct">✓ صحيح! تميّز الوردة مرتبط بالعناية والوقت والرابطة التي نشأت بينهما.</p></details><details class="answer"><summary>أنها لم تتعرض للرياح أو تتغير أبدًا</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details></div>
+  <h3>رسالة من الرحلة</h3><p class="message">من الثعلب الصحراوي: ما تمنحه من وقت واهتمام قد يصنع رابطة لا تشبه غيرها.</p>
+ </div>
+</details>
+<details class="station" id="station-4">
+ <summary><span class="num">4</span><b>الإبل سفن الصحراء</b><small>سألت الأميرة عن الإبل، ولماذا يسميها الناس سفن الصحراء.</small></summary>
+ <div class="station-content">
+  <h3>اكتشف المعلومة</h3><p class="fact">بحسب الحوار، تتحمل الإبل مشقة السفر وتصبر على المسافات الطويلة، واعتمد عليها أهل الصحراء في التنقل؛ لذلك أصبحت رمزًا للصبر والقوة.</p>
+  <h3>اختبر معلوماتك</h3><p>لماذا اعتمد أهل الصحراء على الإبل في التنقل؟</p><div class="answers"><details class="answer"><summary>لأنها تتحمل مشقة السفر والمسافات الطويلة</summary><p class="correct">✓ صحيح! قدرتها على تحمل السفر جعلتها وسيلة مهمة للتنقل ورمزًا للصبر والقوة.</p></details><details class="answer"><summary>لأنها لا تحتاج إلى ماء أو راحة أبدًا</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details><details class="answer"><summary>لأنها كانت تستخدم للسفر داخل المدن فقط</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details></div>
+  <h3>رسالة من الرحلة</h3><p class="message">من الثعلب الصحراوي: أحيانًا تكون الطمأنينة والصبر أهم من السرعة.</p>
+ </div>
+</details>
+<details class="station" id="station-5">
+ <summary><span class="num">5</span><b>الماء والآبار</b><small>تخيلت الأميرة العطش في الصحراء، فسألت كيف يجد المسافرون الماء.</small></summary>
+ <div class="station-content">
+  <h3>اكتشف المعلومة</h3><p class="fact">يذكر الحوار أن المسافرين يبحثون عن الماء في الآبار والموارد التي يعرفون مواقعها، وأن الماء نعمة ثمينة تمنح الراحة والأمان بعد مشقة الطريق.</p>
+  <h3>اختبر معلوماتك</h3><p>لماذا كان الماء ثمينًا للمسافر في الصحراء؟</p><div class="answers"><details class="answer"><summary>لأنه يخفف العطش فقط ولا يؤثر في شعوره بالأمان</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details><details class="answer"><summary>لأنه يمنحه الراحة والأمان بعد مشقة الطريق</summary><p class="correct">✓ أحسنت! يصف الحوار الماء بأنه مصدر راحة وأمان بعد مشقة السفر.</p></details><details class="answer"><summary>لأنه يساعده على معرفة اتجاه النجوم</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details></div>
+  <h3>رسالة من الرحلة</h3><p class="message">من الأميرة الصغيرة: أحيانًا ندرك قيمة الأشياء أكثر عندما نبتعد عنها.</p>
+ </div>
+</details>
+<details class="station" id="station-6">
+ <summary><span class="num">6</span><b>شجرة السدر والعطاء</b><small>توقفت الأميرة عند ذكر شجرة السدر، وأرادت أن تعرف سر أهميتها.</small></summary>
+ <div class="station-content">
+  <h3>اكتشف المعلومة</h3><p class="fact">يصف الحوار السدر بأنه يتحمل ظروف البيئة، ويمنح الظل، وله ثمار ينتفع بها الناس والطيور. كما يربط غرس الأشجار بالنفع لمن يأتي بعدنا.</p>
+  <h3>اختبر معلوماتك</h3><p>ما أوجه النفع التي ذكرها الحوار عن شجرة السدر؟</p><div class="answers"><details class="answer"><summary>تمنح الظل، ولها ثمار ينتفع بها الناس والطيور</summary><p class="correct">✓ صحيح! ذكر الحوار ظل السدر وثماره وانتفاع الناس والطيور بها.</p></details><details class="answer"><summary>تُستخدم لمعرفة الاتجاهات ليلًا</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details><details class="answer"><summary>تحرك الرمال وتغيّر شكل الكثبان</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details></div>
+  <h3>رسالة من الرحلة</h3><p class="message">من الثعلب الصحراوي: قد نصنع خيرًا لأشخاص لن نلتقي بهم أبدًا.</p>
+ </div>
+</details>
+<details class="station" id="station-7">
+ <summary><span class="num">7</span><b>الأثر الطيب</b><small>تحدثت الأميرة والثعلب عن الأشياء التي تبقى من الإنسان بعد رحيله.</small></summary>
+ <div class="station-content">
+  <h3>اكتشف المعلومة</h3><p class="fact">في الحوار، يوضح الثعلب أن أثر الإنسان يظهر فيما يتركه في قلوب الآخرين من كلمة طيبة وأفعال جميلة وذكريات.</p>
+  <h3>اختبر معلوماتك</h3><p>أي تصرف يترك أثرًا طيبًا وفق معنى الحوار؟</p><div class="answers"><details class="answer"><summary>أن يترك الإنسان ممتلكات كثيرة خلفه</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details><details class="answer"><summary>أن يقدم كلمة طيبة وأفعالًا جميلة تبقى في قلوب الآخرين</summary><p class="correct">✓ صحيح! الأثر الطيب يظهر في الكلمات والأفعال والذكريات التي تبقى في قلوب الآخرين.</p></details><details class="answer"><summary>أن يتجنب تكوين علاقات حتى لا ينساه أحد</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details></div>
+  <h3>رسالة من الرحلة</h3><p class="message">من الأميرة الصغيرة: الأثر الجميل قد يبقى في القلب حتى بعد انتهاء اللقاء.</p>
+ </div>
+</details>
+<details class="station" id="station-8">
+ <summary><span class="num">8</span><b>استمع قبل أن تحكم</b><small>فكرت الأميرة في وردتها، واكتشفت أنها كانت تفسر تصرفاتها دون أن تسألها.</small></summary>
+ <div class="station-content">
+  <h3>اكتشف المعلومة</h3><p class="fact">يؤكد الحوار أننا لا نعرف ما في قلوب الآخرين دون أن نسألهم، وأن الاستماع قبل الحكم يساعدنا على فهم مشاعرهم.</p>
+  <h3>اختبر معلوماتك</h3><p>إذا لم تفهم الأميرة تصرف شخص تحبه، ماذا تتعلم أن تفعل؟</p><div class="answers"><details class="answer"><summary>تستنتج السبب وحدها ثم تحكم عليه</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details><details class="answer"><summary>تسأل وتستمع إليه لتفهم مشاعره</summary><p class="correct">✓ أحسنت! الحوار يشجع على السؤال والاستماع بدل افتراض ما يشعر به الآخر.</p></details><details class="answer"><summary>تتجاهل الأمر حتى يختفي</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details></div>
+  <h3>رسالة من الرحلة</h3><p class="message">من الثعلب الصحراوي: لا يمكننا معرفة ما في قلوب الآخرين دون أن نسألهم.</p>
+ </div>
+</details>
+<details class="station" id="station-9">
+ <summary><span class="num">9</span><b>الاعتذار والمحبة بالأفعال</b><small>سألت الأميرة إن كان الحب وحده يكفي للحفاظ على العلاقة.</small></summary>
+ <div class="station-content">
+  <h3>اكتشف المعلومة</h3><p class="fact">يوضح الحوار أن المحبة تظهر في الأفعال، وتحتاج إلى اهتمام وصبر وصدق، وأن الاعتذار عند الخطأ شجاعة ومحاولة لإصلاحه.</p>
+  <h3>اختبر معلوماتك</h3><p>كيف تظهر المحبة بحسب الحوار؟</p><div class="answers"><details class="answer"><summary>بالكلمات الجميلة وحدها</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details><details class="answer"><summary>بالاهتمام والصبر والصدق والأفعال، مع الاعتذار عند الخطأ</summary><p class="correct">✓ صحيح! المحبة تظهر في الأفعال والاهتمام، والاعتذار شجاعة تساعد على إصلاح العلاقة.</p></details><details class="answer"><summary>بعدم الاختلاف أو ارتكاب الأخطاء أبدًا</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details></div>
+  <h3>رسالة من الرحلة</h3><p class="message">من الأميرة الصغيرة: سأحاول أن أستمع وأعتذر وأمنح من أحب وقتي.</p>
+ </div>
+</details>
+<details class="station" id="station-10">
+ <summary><span class="num">10</span><b>الوداع والذكريات</b><small>اقترب وقت عودة الأميرة، لكنها اكتشفت أن الوداع لا يمحو ما تعلمته.</small></summary>
+ <div class="station-content">
+  <h3>اكتشف المعلومة</h3><p class="fact">في ختام الحوار، تتعلم الأميرة أن بعض الإجابات تحتاج إلى وقت وتجربة، وأن الذكريات وما نتعلمه من الصداقة يبقى معنا.</p>
+  <h3>اختبر معلوماتك</h3><p>ماذا يبقى بعد الوداع بحسب ختام الحوار؟</p><div class="answers"><details class="answer"><summary>تنتهي العلاقة وتختفي كل الذكريات</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details><details class="answer"><summary>تبقى الذكريات وما تعلمناه من اللقاء والصداقة</summary><p class="correct">✓ صحيح! قد ينتهي اللقاء، لكن الذكريات والمعاني التي تعلمناها تبقى معنا.</p></details><details class="answer"><summary>تبقى الإجابات فقط دون أثر للمشاعر</summary><p class="incorrect">راجِع المعلومة في المحطة وفكّر مرة أخرى.</p></details></div>
+  <h3>رسالة من الرحلة</h3><p class="message">من الثعلب الصحراوي: ليس كل وداع يعني أن ما حدث فقد معناه.</p>
+ </div>
+</details></div></section>
+</main>
+<footer>رحلة الأميرة الصغيرة والثعلب الصحراوي · صحراء نجد</footer>
+
+
+</body>
+</html>
